@@ -1,18 +1,18 @@
 #include <Arduino.h>
 
-// put function declarations here:
-int myFunction(int, int);
-
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("MKEA1803_2WD_Sridharan: ESP32 Dev Board");
+  delay(1000);
+  Serial.println("2WD Mobile Robot");
+  delay(1000);
+  Serial.println("Author: Sridharan");
+  delay(1000);
+  Serial.println("ESP32 Initialization Complete");
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-}
-
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+  Serial.println("ESP32 is running...");
+  delay(1000);
 }
