@@ -1,4 +1,11 @@
 #include <Arduino.h>
+#include <secrets.h>
+
+#define BLYNK_PRINT Serial
+
+#include <BlynkSimpleEsp32.h>
+#include <WiFi.h>
+#include <WiFiClient.h>
 
 //#define L298N Motor Driver Pin Definitions
 #define ENA 25
@@ -88,9 +95,14 @@ void setup() {
   delay(2000);
   Serial.println("Motor Driver Pin Configuration:");
   Serial.println("Ready to receive commands: w (forward), s (backward), a (left), d (right), q (turn left), e (turn right), x (stop)");
+  delay(2000);
+  Serial.println("Connecting to Blynk server...");
+  Blynk.begin(BLYNK_AUTH_TOKEN, WIFI_SSID, WIFI_PASSWORD);
+  delay(2000);
+  Serial.println("Connected to Blynk server");
 }
 
-void loop() 
+void motorcontrolLoop() 
 {
   if (Serial.available())
   {
@@ -134,4 +146,9 @@ void loop()
     stopRobot();
     Serial.println("Stopping Robot due to inactivity");
   }
+}
+
+void loop() {
+  Blynk.run();
+  motorcontrolLoop();
 }
