@@ -16,7 +16,9 @@ unsigned long lastCommandTime = 0;
 bool moving = false;
 
 //Control individual motors
-void setMotor(int en, int in1, int in2, int speed) {
+void setMotor(int en, int in1, int in2, int speed) 
+{
+  speed = constrain(speed, -255, 255); // Ensure speed is within bounds
   analogWrite(en, 0); // Stop the motor before changing direction
   digitalWrite(in1, speed > 0 ? HIGH : LOW);
   digitalWrite(in2, speed < 0 ? HIGH : LOW);
@@ -67,14 +69,6 @@ void turnRight() {
 
 void setup() {
   Serial.begin(115200);
-  delay(2000);
-  Serial.println("MKEA1803_2WD_Sridharan: ESP32 Dev Board");
-  delay(2000);
-  Serial.println("2WD Mobile Robot");
-  delay(2000);
-  Serial.println("Author: Sridharan");
-  delay(2000);
-
   pinMode(ENA, OUTPUT);
   pinMode(IN1, OUTPUT);
   pinMode(IN2, OUTPUT);
@@ -83,8 +77,16 @@ void setup() {
   pinMode(IN4, OUTPUT);
   stopRobot(); // Ensure motors are stopped at startup
   Serial.println("ESP32 Initialization Complete");
+  delay(2000);
   Serial.println("MKEA1803_2WD_Sridharan: ESP32 Dev Board");
+  delay(2000);
+  Serial.println("2WD Mobile Robot");
+  delay(2000);
+  Serial.println("Author: Sridharan");
+  delay(2000);
   Serial.println("Motor Driver initialized");
+  delay(2000);
+  Serial.println("Motor Driver Pin Configuration:");
   Serial.println("Ready to receive commands: w (forward), s (backward), a (left), d (right), q (turn left), e (turn right), x (stop)");
 }
 
